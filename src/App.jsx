@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { getCountries, getCountryCallingCode } from 'libphonenumber-js';
 import { parsePhoneNumberFromString } from 'libphonenumber-js/max';
+import { CONTACT_API_URL } from './config/api.js';
 import {
   ArrowRight,
   BadgeCheck,
@@ -726,7 +727,7 @@ function Contact() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch(import.meta.env.VITE_CONTACT_API_URL || 'http://localhost:4000/api/contact', {
+      const response = await fetch(CONTACT_API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
